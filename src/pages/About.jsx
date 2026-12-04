@@ -4,6 +4,18 @@ import Typewriter from "../components/Typewriter";
 
 const TITLE = "Problem solver, games enthusiast, & arts and crafts dabbler";
 
+// Film photos for "Through my eyes", shown side by side: every image in
+// src/assets/about/film/ shows up here, ordered by file name (so prefixing
+// names with 01-, 02-, … sets the order).
+const FILM_PHOTOS = Object.entries(
+  import.meta.glob("../assets/about/film/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}", {
+    eager: true,
+    import: "default",
+  }),
+)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([, src]) => src);
+
 export default function About() {
   return (
     <div className="px-4 pb-10 pt-4 lg:pb-16 lg:pt-6">
@@ -57,6 +69,29 @@ export default function About() {
           </ul>
         </div>
       </div>
+
+      <section className="mt-20 flex flex-col gap-4 text-sm leading-relaxed text-gray-700">
+        <h2 className="font-serif text-3xl font-light text-gray-900">Through my eyes</h2>
+        <p className="max-w-xl">
+          I love capturing moments on film for that sense of hazy nostalgia that’s impossible to translate on
+          phone.
+        </p>
+        {FILM_PHOTOS.length > 0 && (
+          // One row, side by side. Each photo shares the width evenly; on
+          // phones the row scrolls sideways instead of shrinking them to slivers.
+          <div className="mt-4 flex snap-x gap-4 overflow-x-auto sm:overflow-visible">
+            {FILM_PHOTOS.map((src) => (
+              <img
+                key={src}
+                src={src}
+                alt=""
+                loading="lazy"
+                className="w-[80%] shrink-0 snap-start object-cover sm:w-auto sm:min-w-0 sm:flex-1"
+              />
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
