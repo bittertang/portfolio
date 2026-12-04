@@ -1822,7 +1822,7 @@ function CaseStudyContent({
 
   return (
     <div className="mx-auto grid max-w-[1800px] lg:grid-cols-[360px_1fr]">
-      <aside className="border-b border-gray-200 bg-white lg:border-b-0">
+      <aside className="border-b border-gray-200 bg-page lg:border-b-0">
         <CaseStudySidebar
           project={project}
           subsections={sectionSubsections || subsections}
@@ -3229,7 +3229,7 @@ export function CaseStudyPreviewModal({
         onTransitionEnd={(e) => {
           if (handingOff && e.target === e.currentTarget && e.propertyName === "height") handOff();
         }}
-        className={`${startExpanded ? "" : "motion-safe:animate-modal-in"} fixed inset-x-0 mx-auto flex flex-col overflow-hidden bg-white shadow-2xl transition-[top,height,max-width,border-radius] duration-300 ease-out ${
+        className={`${startExpanded ? "" : "motion-safe:animate-modal-in"} fixed inset-x-0 mx-auto flex flex-col overflow-hidden bg-page shadow-2xl transition-[top,height,max-width,border-radius] duration-300 ease-out ${
           expanded
             ? "top-0 h-screen max-w-[100vw] rounded-none"
             : "top-[5vh] h-[90vh] max-w-6xl rounded-2xl"
@@ -3292,7 +3292,7 @@ export default function CaseStudy() {
     );
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-white">
+    <div className="fixed inset-0 flex flex-col bg-page">
       <CaseStudyFrame
         project={project}
         expanded

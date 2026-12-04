@@ -23,13 +23,12 @@ export function ProjectTile({ project, className = "", style, imageHeight = "h-4
     <Wrapper
       {...wrapperProps}
       style={style}
-      className={`group flex w-full flex-col overflow-hidden rounded-lg border border-gray-200 p-4 text-left shadow-sm transition-shadow duration-300 hover:shadow-xl ${className}`}
+      className={`group flex w-full flex-col text-left ${className}`}
     >
-      {/* Square corners — no rounding on the cover itself, and no fill
-          behind it — the rounding/border live on the card around it. Matches
-          the Works-grid cards (ProjectRow) so linked case studies read as the
-          same visual family. */}
-      <div className={`relative w-full overflow-hidden rounded-none ${imageHeight}`}>
+      {/* No card around it — a thin grey outline with square corners sits on
+          the cover only. Matches the Works grid (ProjectRow) so linked case
+          studies read as the same visual family. */}
+      <div className={`relative w-full overflow-hidden rounded-none border border-gray-200 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100 ${imageHeight}`}>
         {project.heroVideo ? (
           <video
             src={project.heroVideo}
@@ -43,9 +42,7 @@ export function ProjectTile({ project, className = "", style, imageHeight = "h-4
           <img
             src={project.heroImage}
             alt={`${project.title} cover`}
-            className={`h-full w-full transition-opacity duration-300 group-hover:opacity-80 ${
-              project.heroImageCompact ? "object-contain" : "object-cover"
-            }`}
+            className="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-80"
           />
         ) : (
           <div className="relative h-full w-full bg-gray-100">
@@ -54,13 +51,13 @@ export function ProjectTile({ project, className = "", style, imageHeight = "h-4
             </span>
           </div>
         )}
-        {/* Tags slide down from the top of the image on hover. */}
+        {/* Tags slide up into view along the bottom of the image on hover. */}
         {project.tags && project.tags.length > 0 && (
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex -translate-y-2 flex-wrap gap-2 p-3 opacity-0 transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-2 flex-wrap gap-2 p-3 opacity-0 transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-white/95 px-3 py-1 text-xs lowercase text-gray-800 shadow-sm"
+                className="rounded-full bg-white/95 px-3 py-1 text-xs text-gray-800 shadow-sm"
               >
                 {tag}
               </span>
@@ -81,9 +78,9 @@ export function ProjectTile({ project, className = "", style, imageHeight = "h-4
 
 // Every card's cover is this same size — big, and matching across all three.
 const IMAGE_HEIGHT = "h-80 sm:h-[26rem]";
-// Cards whose cover is shown uncropped (object-contain) leave empty space
-// above and below the media itself — a shorter box keeps that gap in check.
-const COMPACT_IMAGE_HEIGHT = "h-56 sm:h-72";
+// A slightly shorter frame for the half-width covers. Every cover in the
+// Works grid fills its frame (object-cover), cropping where it must.
+const COMPACT_IMAGE_HEIGHT = "h-72 sm:h-96";
 
 // A single card in the two-column Works list: the cover media on top, a
 // serif headline underneath it. Separate from `ProjectTile` above (which the
@@ -98,8 +95,9 @@ function ProjectRow({ project, style, animateClass, onOpen }) {
   // full row — CSS multi-column's equivalent of a grid item spanning both
   // columns. No Tailwind utility for it, so it's set directly.
   const rowStyle = project.listFullWidth ? { ...style, columnSpan: "all" } : style;
-  const imageHeight =
-    project.listHeroContain || project.heroImageCompact ? COMPACT_IMAGE_HEIGHT : IMAGE_HEIGHT;
+  // Height follows the slot, not the project: the two side-by-side covers
+  // share the shorter frame, and a full-width one gets the tall frame.
+  const imageHeight = project.listFullWidth ? IMAGE_HEIGHT : COMPACT_IMAGE_HEIGHT;
 
   return (
     <Link
@@ -111,11 +109,11 @@ function ProjectRow({ project, style, animateClass, onOpen }) {
         onOpen(project.slug);
       }}
       style={rowStyle}
-      className={`group mb-6 flex break-inside-avoid flex-col overflow-hidden rounded-lg border border-gray-200 p-4 shadow-sm transition-shadow duration-300 hover:shadow-xl ${animateClass}`}
+      className={`group mb-10 flex break-inside-avoid flex-col ${animateClass}`}
     >
-      {/* Square corners — no rounding on the cover itself, and no fill
-          behind it — the rounding/border live on the card around it. */}
-      <div className={`relative w-full overflow-hidden rounded-none ${imageHeight}`}>
+      {/* No card around it — a thin grey outline with square corners sits on
+          the cover only. */}
+      <div className={`relative w-full overflow-hidden rounded-none border border-gray-200 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:group-hover:scale-100 ${imageHeight}`}>
         {project.heroVideo ? (
           <video
             src={project.heroVideo}
@@ -123,28 +121,24 @@ function ProjectRow({ project, style, animateClass, onOpen }) {
             autoPlay
             muted
             playsInline
-            className={`h-full w-full transition-opacity duration-300 group-hover:opacity-80 ${
-              project.listHeroContain ? "object-contain" : "object-cover"
-            }`}
+            className="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-80"
           />
         ) : project.heroImage ? (
           <img
             src={project.heroImage}
             alt={`${project.title} cover`}
-            className={`h-full w-full transition-opacity duration-300 group-hover:opacity-80 ${
-              project.heroImageCompact ? "object-contain" : "object-cover"
-            }`}
+            className="h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-80"
           />
         ) : (
           <div className="h-full w-full" aria-hidden="true" />
         )}
-        {/* Tags slide down from the top of the image on hover. */}
+        {/* Tags slide up into view along the bottom of the image on hover. */}
         {project.tags && project.tags.length > 0 && (
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex -translate-y-2 flex-wrap gap-2 p-3 opacity-0 transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-2 flex-wrap gap-2 p-3 opacity-0 transition duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-white/95 px-3 py-1 text-xs lowercase text-gray-800 shadow-sm"
+                className="rounded-full bg-white/95 px-3 py-1 text-xs text-gray-800 shadow-sm"
               >
                 {tag}
               </span>

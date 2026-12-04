@@ -49,8 +49,8 @@ export default function Home() {
             near the bottom. The left offset re-derives where a centered
             max-w-[1800px] container's edge sits, since `fixed` positions
             against the viewport rather than this wrapper. */}
-        <HomeSidebar className="border-b border-gray-200 lg:fixed lg:left-[max(0px,calc(50%-900px))] lg:top-0 lg:h-screen lg:w-[360px] lg:overflow-hidden lg:border-b-0" />
-        <main className="min-w-0 lg:ml-[360px]">
+        <HomeSidebar className="border-b border-gray-200 lg:fixed lg:left-[max(0px,calc(50%-900px))] lg:top-0 lg:h-screen lg:w-[300px] lg:overflow-hidden lg:border-b-0" />
+        <main className="min-w-0 lg:ml-[300px]">
           <TabOutlet />
         </main>
       </div>

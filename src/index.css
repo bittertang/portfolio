@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-heading: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --font-serif: "Noto Serif", ui-serif, Georgia, "Times New Roman", serif;
+  /* Albert Sans everywhere: the heading and serif slots point at the same
+     family so existing font-heading / font-serif classes pick it up too. */
+  --font-sans: "Albert Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-serif: var(--font-sans);
+
+  /* Page background, used by the body and every full-page surface. */
+  --color-page: #fafafa;
 
   /* Body text (Tailwind gray-600). */
   --color-body: #4a5565;
@@ -127,7 +132,7 @@
   }
 
   body {
-    background-color: #ffffff;
+    background-color: var(--color-page);
     color: #111111;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

@@ -302,7 +302,7 @@ export default function Playground() {
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
-      className={`relative h-screen min-h-[26rem] w-full select-none overflow-hidden bg-white ${
+      className={`relative h-screen min-h-[26rem] w-full select-none overflow-hidden bg-page ${
         dragging ? "cursor-grabbing" : "cursor-grab"
       }`}
       style={{
