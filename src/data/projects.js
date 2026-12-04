@@ -414,10 +414,7 @@ const ucscMentorshipPlatform = {
   // Reserves the full viewport height around the hero (instead of just the
   // video's own 90vh) so nothing below it peeks into view until scrolled.
   heroNoPeek: true,
-  // Shows the full video frame uncropped on the Works list cover (instead of
-  // the usual object-cover crop) so less of it is cut off — "zoomed out".
-  listHeroContain: true,
-  tags: ["0 → 1", "Web", "Admin Tool"],
+  tags: ["0 → 1", "Web", "Admin tool"],
   alignTocWithContext: true,
   type: "",
   year: "",
@@ -804,7 +801,7 @@ const earthquakeGeologyMapProjection = {
     },
   ],
   title: "Earthquake Geology Map Projection",
-  tags: ["Exploration", "Concept Design"],
+  tags: ["Exploration", "Concept design"],
   type: "",
   year: "",
   tagline: "Educating museum visitors about Bay Area earthquake geology, hazards, and history.",
@@ -868,7 +865,9 @@ const earthquakeExhibit = {
   listTitle: "The Tech Interactive Earthquake Exhibit",
   listHeadline: "Educating museum visitors about Bay Area earthquakes",
   tagline: "Educating museum visitors about earthquake geology and preparation through an interactive exhibit experience",
-  tags: ["Internship", "Physical x Digital", "Usability Testing"],
+  tags: ["Internship", "Physical x digital", "Usability testing"],
+  // Breaks out of the two-column Works list to span the full width.
+  listFullWidth: true,
   heroImage: techInteractiveLogo,
   heroImageCompact: true,
   heroImageFull: true,
@@ -906,8 +905,6 @@ const zoomHybridInstruction = {
   company: "Zoom",
   companyIcon: "\u{1F4AC}",
   listTitle: "ZoomMate in the Classroom",
-  // Breaks out of the two-column Works list to span the full width.
-  listFullWidth: true,
   listHeadline: "Exploring conversational AI in hybrid instruction",
   tagline: "Reimagining hybrid synchronous instruction in higher education through conversational AI solutions",
   heroVideo: zoomHero,
@@ -948,8 +945,8 @@ const zoomHybridInstruction = {
 
 export const projects = [
   ucscMentorshipPlatform,
-  earthquakeExhibit,
   zoomHybridInstruction,
+  earthquakeExhibit,
   earthquakeDiyPrepKitGame,
   earthquakeGeologyMapProjection,
 ];

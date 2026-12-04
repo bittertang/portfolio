@@ -15,7 +15,7 @@ const SECTION_LINKS = [
 ];
 
 // On Garden and About, the identity block at the top swaps from "ivy tang" +
-// role/education to a short per-tab heading + blurb instead. Works keeps the
+// role line to a short per-tab heading + blurb instead. Works keeps the
 // default (no entry here).
 const TAB_INTROS = {
   "/playground": {
@@ -92,7 +92,7 @@ export default function HomeSidebar({ className = "" }) {
   const intro = TAB_INTROS[useLocation().pathname];
 
   return (
-    <aside className={`relative flex flex-col gap-10 bg-white px-8 py-10 ${className}`}>
+    <aside className={`relative flex flex-col gap-10 bg-page px-8 py-10 ${className}`}>
       <SparkleTrail />
       {/* A fixed min-height here keeps the nav below at the same spot on
           every tab — Garden/About's heading+blurb is shorter than Works'
@@ -103,7 +103,7 @@ export default function HomeSidebar({ className = "" }) {
           <LetterReveal
             key={intro?.heading ?? "ivy-tang"}
             text={intro?.heading ?? "Ivy Tang"}
-            className="whitespace-nowrap font-serif text-3xl italic font-light text-gray-900"
+            className="whitespace-nowrap font-sans text-3xl font-normal text-gray-900"
           />
         </div>
 
@@ -120,7 +120,6 @@ export default function HomeSidebar({ className = "" }) {
             style={{ animationDelay: "400ms" }}
           >
             <p>{profile.role}</p>
-            <p>{profile.education}</p>
           </div>
         )}
 
@@ -154,7 +153,7 @@ export default function HomeSidebar({ className = "" }) {
 
       {!intro && (
         <>
-          {/* Sits above the aside's white background but below the
+          {/* Sits above the aside's background but below the
               links/last-updated text (those get `relative` + a z-index) —
               kept clear of the Works cards, not bleeding past the sidebar. */}
           <img

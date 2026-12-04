@@ -218,7 +218,7 @@ export default function CaseStudySidebar({
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-gray-300 px-3 py-1 text-xs uppercase tracking-wide text-gray-600"
+                className="rounded-full border border-gray-300 px-3 py-1 text-xs text-gray-600"
               >
                 {tag}
               </span>

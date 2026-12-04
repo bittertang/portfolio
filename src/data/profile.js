@@ -2,9 +2,8 @@
 
 export const profile = {
   name: "Ivy T.",
-  role: "UX Designer",
-  education: "M.S. HCI @ UC Santa Cruz",
-  // Shown in the sidebar under the role/education lines, lowercase as written.
+  role: "Product Designer that centers how humans think and feel in design.",
+  // Shown in the sidebar under the role line, lowercase as written.
   prev: "designing museum digital experiences @ The Tech Interactive",
   pitch: "I'm a Product Designer and tinkerer centering human cognition and behavior in design.",
   listening: { title: "[Song title]", subtitle: "[Artist name]" },
