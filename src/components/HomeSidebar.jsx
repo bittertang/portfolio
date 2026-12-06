@@ -103,7 +103,7 @@ export default function HomeSidebar({ className = "" }) {
           <LetterReveal
             key={intro?.heading ?? "ivy-tang"}
             text={intro?.heading ?? "Ivy Tang"}
-            className="whitespace-nowrap font-sans text-3xl font-normal text-gray-900"
+            className={`whitespace-nowrap text-3xl font-normal text-gray-900 ${intro ? "font-sans" : "font-display"}`}
           />
         </div>
 

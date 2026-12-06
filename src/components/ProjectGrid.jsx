@@ -12,18 +12,22 @@ let introPlayed = false;
 // page. Passing `onClick` renders it as a button (e.g. to open a modal)
 // instead of a Link.
 export function ProjectTile({ project, className = "", style, imageHeight = "h-44", onClick }) {
-  const Wrapper = onClick ? "button" : project.slug ? Link : "div";
-  const wrapperProps = onClick
-    ? { type: "button", onClick }
-    : project.slug
-      ? { to: `/work/${project.slug}` }
-      : {};
+  // A coming-soon project renders as a plain, non-clickable card.
+  const soon = project.comingSoon;
+  const Wrapper = soon ? "div" : onClick ? "button" : project.slug ? Link : "div";
+  const wrapperProps = soon
+    ? { "aria-disabled": true }
+    : onClick
+      ? { type: "button", onClick }
+      : project.slug
+        ? { to: `/work/${project.slug}` }
+        : {};
 
   return (
     <Wrapper
       {...wrapperProps}
       style={style}
-      className={`group flex w-full flex-col text-left ${className}`}
+      className={`${soon ? "cursor-default" : "group"} flex w-full flex-col text-left ${className}`}
     >
       {/* No card around it — a thin grey outline with square corners sits on
           the cover only. Matches the Works grid (ProjectRow) so linked case
@@ -50,6 +54,11 @@ export function ProjectTile({ project, className = "", style, imageHeight = "h-4
               [Cover image coming soon]
             </span>
           </div>
+        )}
+        {soon && (
+          <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs text-gray-800 shadow-sm">
+            Coming soon
+          </span>
         )}
         {/* Tags slide up into view along the bottom of the image on hover. */}
         {project.tags && project.tags.length > 0 && (

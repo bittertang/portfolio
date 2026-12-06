@@ -1,11 +1,50 @@
 @import "tailwindcss";
 
+/* Apfel Grotezk, self-hosted from public/fonts. */
+@font-face {
+  font-family: "Apfel Grotezk";
+  src: url("/fonts/ApfelGrotezk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Apfel Grotezk";
+  src: url("/fonts/ApfelGrotezk-Mittel.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Apfel Grotezk";
+  src: url("/fonts/ApfelGrotezk-Fett.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Apfel Grotezk";
+  src: url("/fonts/ApfelGrotezk-Satt.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+/* Brukt gets its own family name rather than standing in for font-light,
+   so light text across the site doesn't switch to it unexpectedly. */
+@font-face {
+  font-family: "Apfel Grotezk Brukt";
+  src: url("/fonts/ApfelGrotezk-Brukt.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
-  /* Albert Sans everywhere: the heading and serif slots point at the same
+  /* Apfel Grotezk everywhere: the heading and serif slots point at the same
      family so existing font-heading / font-serif classes pick it up too. */
-  --font-sans: "Albert Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Apfel Grotezk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-heading: var(--font-sans);
   --font-serif: var(--font-sans);
+  /* The name in the sidebar. Same as the rest of the site for now; change
+     this line to give the name its own font again. */
+  --font-display: var(--font-sans);
+  --font-apfel: "Apfel Grotezk", ui-sans-serif, system-ui, sans-serif;
+  --font-apfel-brukt: "Apfel Grotezk Brukt", "Apfel Grotezk", ui-sans-serif, sans-serif;
 
   /* Page background, used by the body and every full-page surface. */
   --color-page: #fafafa;
