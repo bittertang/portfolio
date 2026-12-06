@@ -777,10 +777,7 @@ function AudienceCards({ id, audience }) {
         }`}
       >
         {audience.groups.map((group) => (
-          <div key={group.label} className="flex items-start gap-4 rounded-lg border border-gray-300 p-4">
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gray-300 text-xs">
-              👤
-            </span>
+          <div key={group.label} className="rounded-lg border border-gray-300 p-4">
             <p className="text-sm leading-relaxed text-body">{group.description}</p>
           </div>
         ))}
@@ -1500,7 +1497,14 @@ function StickyRows({ items }) {
       <div className="mt-6 grid max-w-5xl gap-12">
         {items.map((row) => (
           <div key={row.text} className="grid gap-4">
-            <p className="text-base leading-relaxed text-gray-900">{parseRichText(row.text)}</p>
+            <div>
+              {row.title && (
+                <p className="font-heading text-lg font-medium text-gray-900">{row.title}</p>
+              )}
+              <p className={`${row.title ? "mt-2 " : ""}text-base leading-relaxed text-gray-900`}>
+                {parseRichText(row.text)}
+              </p>
+            </div>
             <MacbookFrame>
               <RowMedia row={row} />
             </MacbookFrame>
@@ -1520,13 +1524,16 @@ function StickyRows({ items }) {
             data-index={j}
             className="flex min-h-[70vh] items-center first:min-h-[50vh] first:items-start first:pt-[10vh]"
           >
-            <p
-              className={`text-base leading-relaxed transition-colors duration-300 ${
+            <div
+              className={`transition-colors duration-300 ${
                 active === j ? "text-gray-900" : "text-gray-300"
               }`}
             >
-              {parseRichText(row.text)}
-            </p>
+              {row.title && <p className="font-heading text-lg font-medium">{row.title}</p>}
+              <p className={`${row.title ? "mt-2 " : ""}text-base leading-relaxed`}>
+                {parseRichText(row.text)}
+              </p>
+            </div>
           </div>
         ))}
       </div>
@@ -1646,7 +1653,13 @@ function ContentBlocks({ blocks }) {
                 )}
                 {card.src && (
                   <div className="mt-4 flex flex-1 items-center rounded-lg bg-gray-100 p-4">
-                    <img src={card.src} alt={card.label} className="mx-auto block h-auto max-w-full rounded-lg" />
+                    <img
+                      src={card.src}
+                      alt={card.label}
+                      // `imageMaxWidth` (e.g. "70%") shrinks one card's image within its frame.
+                      style={card.imageMaxWidth ? { maxWidth: card.imageMaxWidth } : undefined}
+                      className="mx-auto block h-auto max-w-full rounded-lg"
+                    />
                   </div>
                 )}
               </div>
@@ -3159,7 +3172,7 @@ export function CaseStudyPreviewModal({
   startExpanded = false,
   initialScrollTop = 0,
 }) {
-  const linkedProject = projects.find((p) => p.slug === slug);
+  const linkedProject = projects.find((p) => p.slug === slug && !p.comingSoon);
   const scrollContainerRef = useRef(null);
   const [expanded, setExpanded] = useState(startExpanded);
   const [handingOff, setHandingOff] = useState(false);
@@ -3256,7 +3269,7 @@ export default function CaseStudy() {
   const { slug } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
-  const project = projects.find((p) => p.slug === slug);
+  const project = projects.find((p) => p.slug === slug && !p.comingSoon);
   const scrollContainerRef = useRef(null);
 
   // Arriving from a home-grid preview, the content is already on screen:

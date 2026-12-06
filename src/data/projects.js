@@ -26,8 +26,8 @@ import mentorshipHero from "../assets/mentorship-platform/mentorship-hero-v2.mp4
 import mentorshipResearch from "../assets/mentorship-platform/v2/research.webp";
 import mentorshipAffinityAfter from "../assets/mentorship-platform/v2/affinity-diagram-after.webp";
 import currentProcess from "../assets/mentorship-platform/v2/current-process.webp";
-import solutionOnboarding from "../assets/mentorship-platform/v2/solution-onboarding.webp";
-import solutionMatching from "../assets/mentorship-platform/v2/solution-matching.webp";
+import solutionOnboarding from "../assets/mentorship-platform/Mentoring Plans – Returning, 2 Mentees.png";
+import solutionMatching from "../assets/mentorship-platform/Run Matches Modal.png";
 import solutionMentorDirectory from "../assets/mentorship-platform/v2/solution-mentor-directory.webp";
 import mentorProfile from "../assets/mentorship-platform/v2/mentor-profile.webp";
 import entryPoints from "../assets/mentorship-platform/v2/entry-points.webp";
@@ -182,6 +182,9 @@ const earthquakeDiyPrepKitGame = {
   year: "",
   hideDesignSystem: true,
   hideFromHome: true,
+  // Shows as a "Coming soon" card that can't be opened, and its page stays
+  // closed even by direct URL. Remove to publish the case study.
+  comingSoon: true,
   hideIterations: true,
   hideFinalFlowScreenshot: true,
   outcomeUnderReflection: true,
@@ -470,6 +473,7 @@ const ucscMentorshipPlatform = {
               label: "Onboarding",
               description: "Mentees and mentors fill out information about their background and interests.",
               src: solutionOnboarding,
+              imageMaxWidth: "70%",
             },
             {
               label: "Conduct Matching",
@@ -652,9 +656,9 @@ const ucscMentorshipPlatform = {
         {
           type: "rows",
           items: [
-            { text: "Lock in matches that the algorithm doesn't touch.", src: finalLockInMatches, video: true },
-            { text: "Confirm participants to begin running the algorithm.", src: finalRunMatching, video: true },
-            { text: "See formed pairs and pods in a table, with match details for transparency.", src: finalCheckMatches, video: true },
+            { title: "You decide first.", text: "Lock in matches that the algorithm doesn't touch.", src: finalLockInMatches, video: true },
+            { title: "Choose who gets matched.", text: "Confirm participants to begin running the algorithm.", src: finalRunMatching, video: true },
+            { title: "Check the results.", text: "See formed pairs and pods in a table, with match details for transparency.", src: finalCheckMatches, video: true },
           ],
         },
       ],
