@@ -443,7 +443,7 @@ const ucscMentorshipPlatform = {
     {
       id: "background",
       label: "Background",
-      title: "Mentor-mentee relationships aren’t lasting.",
+      title: "Mentor-mentee relationships don’t last.",
       blocks: [
         {
           type: "text",
@@ -464,7 +464,7 @@ const ucscMentorshipPlatform = {
     {
       id: "solution",
       label: "Solution",
-      title: "Reimagining the Mentorship Coalition Program in a new format",
+      title: "Reimagining matching in the Mentorship Coalition Program",
       blocks: [
         {
           type: "cards",
