@@ -1746,8 +1746,9 @@ function CaseStudyContent({
   const openLightbox = (image) => setLightboxImage(image);
   const [openLinkedSlug, setOpenLinkedSlug] = useState(null);
 
-  let sectionNumber = 0;
-  const numbered = (label) => `${String(++sectionNumber).padStart(2, "0")} — ${label}`;
+  // Section labels used to be numbered ("01 / Background"); they now show
+  // the label alone. Kept as a function so the call sites stay unchanged.
+  const numbered = (label) => label;
 
   const subsections = {
     problem: project.problem.plainText
