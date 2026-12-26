@@ -1,0 +1,76 @@
+# Ivy Tang portfolio
+
+## Stack
+
+- React 19 with Vite, in plain JavaScript (`.jsx`, no TypeScript)
+- React Router 7, with routes in `src/App.jsx`
+- Tailwind CSS v4, configured in `src/index.css` with `@theme` (there is no `tailwind.config.js`)
+- oxlint for linting
+- PostHog, Microsoft Clarity and Vercel Analytics
+
+Commands: `npm run dev`, `npm run build`, `npm run lint`. There is no test suite.
+
+## Rules
+
+- **Use tokens.** Style new work with the tokens below. No one-off hex colors, pixel values or arbitrary classes like `p-[10px]`. If a value is missing, ask before adding a token.
+- **Reuse components.** Check `src/components/ui` before building anything new. Extend a component there rather than making a near copy.
+- **Stage files by name.** Never run `git add .`, `git add -A` or `git commit -a`. There are untracked media and font files that must stay out of commits.
+
+## Old and new styles
+
+The site is moving to a new design system. Older pages (Home, Works, CaseStudy, About, Playground) still use the original styles: Apfel Grotezk, `--color-page`, `--color-body`, and Tailwind's default spacing and text sizes. Don't rename or overwrite those tokens while a page still uses them.
+
+Design source: [Figma, Design System page](https://www.figma.com/design/1LugGS43mbPW6sxpWXDMFw/Portfolio?node-id=682-2)
+
+## Tokens
+
+All defined in `src/index.css`.
+
+**Color:** `bg`, `bg-inverse`, `surface`, `border`, `text-heading`, `text-body`, `text-inverse`
+
+These read as `bg-bg`, `border-border`, `text-text-heading` and so on. `text-body` on its own is the old gray; the new body color is `text-text-body`.
+
+**Type:** one class sets font, size, line height and weight. Add color separately, e.g. `type-body text-text-body`.
+
+| Class | Style |
+|---|---|
+| `type-display` | IM FELL DW Pica 32 |
+| `type-lead` | IM FELL DW Pica 24 |
+| `type-callout` | IM FELL DW Pica 24 |
+| `type-caption` | IM FELL DW Pica 20 |
+| `type-label` | IM FELL DW Pica 12 |
+| `type-body` | Inter 14 |
+| `type-body-strong` | Inter 14, medium |
+| `type-eyebrow` | IBM Plex Mono 16, uppercase |
+
+**Fonts:** `font-fell`, `font-inter`, `font-plex-mono`. Self-hosted in `public/fonts`, Latin characters only, no italics.
+
+**Spacing:** `space-4`, `space-8`, `space-12`, `space-16`, `space-20`, `space-24`, `space-32`, `space-40`. The number is pixels, so `p-space-16` is 16px. Tailwind's own `p-4` is also 16px; use the `space-*` version.
+
+**Layout:** `margin-desktop` (40px), `margin-mobile` (20px), `gutter` (20px), `section-gap` (80px), e.g. `px-margin-mobile md:px-margin-desktop`
+
+**Widths:** `max-w-reading` (720px), `max-w-callout` (480px), `max-w-content` (904px), `w-sidebar` (256px)
+
+**Image ratios:** `aspect-card-large`, `aspect-card-small`, `aspect-card-stacked`, `aspect-image-block`
+
+**Other:** `grid-cols-card` (ProjectCard's two images), `focus-ring` and `focus-ring-inset` (keyboard focus outline)
+
+## Components
+
+In `src/components/ui`. Content comes in as props, and components fill the width of their container. See them all at `/preview`, which isn't linked from the site.
+
+| Component | Props | Notes |
+|---|---|---|
+| `NavLink` | `to`, `end`, `children` | Darker on hover and on the current page |
+| `WorkRow` | `to`, `number`, `title` | Follow the last row with a `Divider` |
+| `Divider` | none | |
+| `ProjectCard` | `to`, `title`, `meta`, `largeImage`, `smallImage` | Images are `{ src, alt }`; placeholder if left out. Stacks below `md` |
+| `SectionBlock` | `id`, `eyebrow`, `heading`, `body`, `theme`, `headingLevel` | `theme` is `light` or `dark`. Put dark ones in a padded `bg-bg-inverse` section |
+| `Callout` | `children`, `attribution` | Stats and quotes; add `attribution` for quotes |
+| `ImageBlock` | `image`, `video`, `poster`, `alt`, `label`, `framed` | Placeholder without media. Videos autoplay muted, with a pause button |
+| `MetaRow` | `label`, `value` | Pass an array for several lines. Follow the last row with a `Divider` |
+| `Lesson` | `title`, `children` | `title` is optional |
+| `CaseStudyNav` | `items`, `activeId` | `items` is `[{ id, label }]`. Get `activeId` from `src/hooks/useActiveSection.js` |
+| `ImpactCard` | `icon`, `children` | Icons are in `src/assets/icons`. Wrap key numbers in `<strong>` |
+
+When you add or change a component, update `src/pages/Preview.jsx` and this table, and check it at 390px and 1280px wide.
