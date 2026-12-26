@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import posthog from "posthog-js";
 import Home from "./pages/Home";
@@ -6,6 +6,10 @@ import Works from "./pages/Works";
 import CaseStudy from "./pages/CaseStudy";
 import About from "./pages/About";
 import Playground from "./pages/Playground";
+
+// Design system preview: not linked from the site, and loaded on demand so it
+// adds nothing to the main bundle.
+const Preview = lazy(() => import("./pages/Preview"));
 
 // The three home tabs share one page shell, so moving between them keeps the
 // scroll position. Everything else (opening or leaving a case study) starts at
@@ -50,6 +54,14 @@ export default function App() {
           <Route path="/about" element={<About />} />
         </Route>
         <Route path="/work/:slug" element={<CaseStudy />} />
+        <Route
+          path="/preview"
+          element={
+            <Suspense fallback={null}>
+              <Preview />
+            </Suspense>
+          }
+        />
       </Routes>
     </div>
   );

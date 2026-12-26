@@ -34,6 +34,39 @@
   font-display: swap;
 }
 
+/* Design system fonts, self-hosted from public/fonts (Latin characters only).
+   All three are under the SIL Open Font License; see the *-OFL.txt files. */
+@font-face {
+  font-family: "IM FELL DW Pica";
+  src: url("/fonts/IMFellDWPica-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
   /* Apfel Grotezk everywhere: the heading and serif slots point at the same
      family so existing font-heading / font-serif classes pick it up too. */
@@ -51,6 +84,68 @@
 
   /* Body text (Tailwind gray-600). */
   --color-body: #4a5565;
+
+  /* ---- Design system (Figma: Portfolio > Design System) ----
+     Named so nothing here changes the older pages. In particular, spacing is
+     `space-16` rather than `16` (a `--spacing-4` would shrink every existing
+     p-4 to 4px), and type sizes are `type-body` rather than `body` (which
+     would clash with the text-body color class). */
+
+  /* Color */
+  --color-bg: #faf9f5;
+  --color-bg-inverse: #2b2b2b;
+  --color-surface: #f7f7f7;
+  --color-border: #dededd;
+  --color-text-heading: #2b2b2b;
+  --color-text-body: #766a5f;
+  --color-text-inverse: #ffffff;
+
+  /* Font families */
+  --font-fell: "IM FELL DW Pica", ui-serif, Georgia, serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-plex-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* Type sizes. Use the type-* classes below, which add family and weight. */
+  --text-type-display: 32px;
+  --text-type-display--line-height: 1.25;
+  --text-type-lead: 24px;
+  --text-type-lead--line-height: 1.35;
+  --text-type-callout: 24px;
+  --text-type-callout--line-height: 1.35;
+  --text-type-caption: 20px;
+  --text-type-caption--line-height: 1.25;
+  --text-type-eyebrow: 16px;
+  --text-type-eyebrow--line-height: 1.4;
+  --text-type-body: 14px;
+  --text-type-body--line-height: 1.5;
+  --text-type-label: 12px;
+  --text-type-label--line-height: 1.4;
+
+  /* Spacing (4-pt scale) */
+  --spacing-space-4: 4px;
+  --spacing-space-8: 8px;
+  --spacing-space-12: 12px;
+  --spacing-space-16: 16px;
+  --spacing-space-20: 20px;
+  --spacing-space-24: 24px;
+  --spacing-space-32: 32px;
+  --spacing-space-40: 40px;
+
+  /* Layout */
+  --spacing-margin-desktop: 40px;
+  --spacing-margin-mobile: 20px;
+  --spacing-gutter: 20px;
+  --spacing-section-gap: 80px;
+
+  /* Component sizes: max-w-reading, max-w-callout, aspect-card-large... */
+  --container-reading: 720px;
+  --container-callout: 480px;
+  --container-sidebar: 256px;
+  --container-content: 904px;
+  --aspect-card-large: 540 / 484;
+  --aspect-card-small: 344 / 484;
+  --aspect-card-stacked: 350 / 314;
+  --aspect-image-block: 720 / 400;
 
   --animate-caret: caret-blink 1s step-end infinite;
   --animate-rise-up: rise-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -163,6 +258,78 @@
       opacity: 1;
     }
   }
+}
+
+/* Design system type styles, one class per Figma text style. Color is set
+   separately, e.g. "type-body text-text-body". */
+@utility type-display {
+  font-family: var(--font-fell);
+  font-size: var(--text-type-display);
+  line-height: var(--text-type-display--line-height);
+  font-weight: 400;
+}
+@utility type-lead {
+  font-family: var(--font-fell);
+  font-size: var(--text-type-lead);
+  line-height: var(--text-type-lead--line-height);
+  font-weight: 400;
+}
+@utility type-callout {
+  font-family: var(--font-fell);
+  font-size: var(--text-type-callout);
+  line-height: var(--text-type-callout--line-height);
+  font-weight: 400;
+}
+@utility type-caption {
+  font-family: var(--font-fell);
+  font-size: var(--text-type-caption);
+  line-height: var(--text-type-caption--line-height);
+  font-weight: 400;
+}
+@utility type-label {
+  font-family: var(--font-fell);
+  font-size: var(--text-type-label);
+  line-height: var(--text-type-label--line-height);
+  font-weight: 400;
+}
+@utility type-body {
+  font-family: var(--font-inter);
+  font-size: var(--text-type-body);
+  line-height: var(--text-type-body--line-height);
+  font-weight: 400;
+}
+@utility type-body-strong {
+  font-family: var(--font-inter);
+  font-size: var(--text-type-body);
+  line-height: var(--text-type-body--line-height);
+  font-weight: 500;
+}
+@utility type-eyebrow {
+  font-family: var(--font-plex-mono);
+  font-size: var(--text-type-eyebrow);
+  line-height: var(--text-type-eyebrow--line-height);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Keyboard focus outline. The inset one is for elements with an edge or
+   background of their own, or that sit on top of media. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-text-heading);
+    outline-offset: var(--spacing-space-4);
+  }
+}
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: 2px solid var(--color-text-heading);
+    outline-offset: calc(var(--spacing-space-4) * -1);
+  }
+}
+
+/* ProjectCard's side-by-side images: 540 and 344 wide at full size. */
+@utility grid-cols-card {
+  grid-template-columns: 540fr 344fr;
 }
 
 @layer base {
