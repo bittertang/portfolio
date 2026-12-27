@@ -15,10 +15,10 @@ export default function CaseStudyNav({ items, activeId }) {
               <a
                 href={`#${id}`}
                 aria-current={active ? "location" : undefined}
-                className={`focus-ring-inset relative block border-l border-border py-space-4 pl-space-12 transition-colors ${
+                className={`focus-ring-inset relative block border-l type-body-small border-border py-space-4 pl-space-12 transition-colors ${
                   active
-                    ? "type-body-strong text-text-heading before:absolute before:inset-y-0 before:-left-px before:border-l-2 before:border-text-heading"
-                    : "type-body text-text-body hover:text-text-heading"
+                    ? "font-medium text-text-heading before:absolute before:inset-y-0 before:-left-px before:border-l-2 before:border-text-heading"
+                    : "text-text-body hover:text-text-heading"
                 }`}
               >
                 {label}

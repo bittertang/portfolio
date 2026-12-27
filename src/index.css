@@ -106,7 +106,7 @@
   --font-plex-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 
   /* Type sizes. Use the type-* classes below, which add family and weight. */
-  --text-type-display: 32px;
+  --text-type-display: 24px;
   --text-type-display--line-height: 1.25;
   --text-type-lead: 24px;
   --text-type-lead--line-height: 1.35;
@@ -114,7 +114,7 @@
   --text-type-callout--line-height: 1.35;
   --text-type-caption: 20px;
   --text-type-caption--line-height: 1.25;
-  --text-type-eyebrow: 16px;
+  --text-type-eyebrow: 12px;
   --text-type-eyebrow--line-height: 1.4;
   --text-type-body: 14px;
   --text-type-body--line-height: 1.5;

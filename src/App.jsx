@@ -4,6 +4,7 @@ import posthog from "posthog-js";
 import Home from "./pages/Home";
 import HomePage from "./pages/HomePage";
 import CaseStudy from "./pages/CaseStudy";
+import ZoomCaseStudy from "./pages/ZoomCaseStudy";
 import About from "./pages/About";
 import Playground from "./pages/Playground";
 
@@ -52,6 +53,8 @@ export default function App() {
           <Route path="/playground" element={<Playground />} />
           <Route path="/about" element={<About />} />
         </Route>
+        {/* Redesigned case studies have their own page; the rest use CaseStudy. */}
+        <Route path="/work/project-5" element={<ZoomCaseStudy />} />
         <Route path="/work/:slug" element={<CaseStudy />} />
         <Route
           path="/preview"

@@ -2,7 +2,9 @@ import { useActiveSection } from "../hooks/useActiveSection";
 import BlurIn from "../components/ui/BlurIn";
 import Callout from "../components/ui/Callout";
 import CaseStudyNav from "../components/ui/CaseStudyNav";
+import CopyText from "../components/ui/CopyText";
 import Divider from "../components/ui/Divider";
+import HowMightWe from "../components/ui/HowMightWe";
 import ImageBlock from "../components/ui/ImageBlock";
 import ImpactCard from "../components/ui/ImpactCard";
 import Lesson from "../components/ui/Lesson";
@@ -10,6 +12,7 @@ import MetaRow from "../components/ui/MetaRow";
 import NavLink from "../components/ui/NavLink";
 import ProjectCard from "../components/ui/ProjectCard";
 import SectionBlock from "../components/ui/SectionBlock";
+import WordReveal from "../components/ui/WordReveal";
 import WorkRow from "../components/ui/WorkRow";
 import clockIcon from "../assets/icons/clock.svg";
 import faceHappyIcon from "../assets/icons/face-happy.svg";
@@ -23,12 +26,15 @@ import zoomVideo from "../assets/zoom-hybrid-instruction/zoom-hero.mp4";
 // Add new components here, and to SECTIONS so they show up in the nav.
 const SECTIONS = [
   { id: "blur-in", label: "BlurIn" },
+  { id: "word-reveal", label: "WordReveal" },
   { id: "nav-link", label: "NavLink" },
   { id: "work-row", label: "WorkRow" },
   { id: "divider", label: "Divider" },
   { id: "project-card", label: "ProjectCard" },
   { id: "section-block", label: "SectionBlock" },
   { id: "callout", label: "Callout" },
+  { id: "how-might-we", label: "HowMightWe" },
+  { id: "copy-text", label: "CopyText" },
   { id: "image-block", label: "ImageBlock" },
   { id: "meta-row", label: "MetaRow" },
   { id: "lesson", label: "Lesson" },
@@ -99,6 +105,12 @@ export default function Preview() {
                 <BlurIn delay={400}>Third line</BlurIn>
               </div>
             </Variant>
+          </Component>
+
+          <Component id="word-reveal">
+            <WordReveal className="type-lead text-text-heading">
+              Blurs in word by word when it scrolls into view, reload to replay
+            </WordReveal>
           </Component>
 
           <Component id="nav-link">
@@ -196,10 +208,23 @@ export default function Preview() {
             <Variant name="Quote, with attribution">
               <Callout attribution="Mentee, Class of 2026">“Even though my mentor did have a research…”</Callout>
             </Variant>
+            <Variant name="Reveal on scroll, reload to replay">
+              <Callout reveal>Hybrid education works for everyone.</Callout>
+            </Variant>
+          </Component>
+
+          <Component id="how-might-we">
+            <HowMightWe>How might we help students and mentors build relationships that last?</HowMightWe>
+          </Component>
+
+          <Component id="copy-text">
+            <p className="type-body text-text-body">
+              Reach out at <CopyText>name@example.com</CopyText> to learn more.
+            </p>
           </Component>
 
           <Component id="image-block">
-            <Variant name="Image, with label">
+            <Variant name="Image, with label (click to enlarge)">
               <ImageBlock image={researchImage} alt="Interview notes and a survey form" label="User interviews" />
             </Variant>
             <Variant name="Image, framed">
