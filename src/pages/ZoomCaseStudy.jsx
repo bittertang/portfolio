@@ -11,6 +11,8 @@ import heroImage from "../assets/zoom-case-study/case-study-hero.webp";
 import contextVideo from "../assets/zoom-case-study/context-video.mp4";
 import contextPoster from "../assets/zoom-case-study/context-video-poster.webp";
 import presentationPhoto from "../assets/zoom-case-study/presentation-photo.webp";
+import solution1 from "../assets/zoom-case-study/solution-1.webp";
+import solution2 from "../assets/zoom-case-study/solution-2.webp";
 import zoomHqPhoto from "../assets/zoom-case-study/zoom-hq.webp";
 import zoomMateVideo from "../assets/zoom-case-study/zoommate-video.mp4";
 import zoomMatePoster from "../assets/zoom-case-study/zoommate-video-poster.webp";
@@ -151,8 +153,14 @@ export default function ZoomCaseStudy() {
             </p>
           }
         />
-        <ImageBlock />
-        <ImageBlock />
+        <ImageBlock
+          image={solution1}
+          alt="A Zoom meeting with a blurred ZoomMate notification in the top right corner"
+        />
+        <ImageBlock
+          image={solution2}
+          alt="A Zoom meeting with a blurred ZoomMate panel open on the right"
+        />
       </div>
 
       <div className="flex flex-col gap-space-40">
