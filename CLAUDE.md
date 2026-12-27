@@ -72,7 +72,7 @@ In `src/components/ui`. Content comes in as props, and components fill the width
 | `Callout` | `children`, `attribution`, `reveal` | Stats and quotes; add `attribution` for quotes. `reveal` blurs the text in on scroll |
 | `HowMightWe` | `children` | The centered "How might we" statement. Plain text only. Blurs in word by word when it first scrolls into view |
 | `CopyText` | `children` | Inline text, such as an email address, that copies itself when clicked |
-| `ImageBlock` | `image`, `video`, `poster`, `alt`, `label`, `framed` | Placeholder without media. Videos autoplay muted, with a pause button on hover. From `md` up, media lightens on hover, and clicking it opens it enlarged in a `MediaDialog` |
+| `ImageBlock` | `image`, `video`, `poster`, `alt`, `label`, `framed` | Placeholder without media. Videos autoplay muted, with a pause button on hover. From `md` up, clicking media opens it enlarged in a `MediaDialog` |
 | `MediaDialog` | `image`, `video`, `poster`, `alt`, `onClose` | Full-window view of one image or video. Used by `ImageBlock`; use that rather than this directly |
 | `VideoPlayer` | `src`, `poster`, `alt`, `className`, `videoClassName` | Used by `ImageBlock` and `ProjectCard`; use those rather than this directly |
 | `MetaRow` | `label`, `value` | Pass an array for several lines. Follow the last row with a `Divider` |

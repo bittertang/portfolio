@@ -6,8 +6,8 @@ import VideoPlayer from "./VideoPlayer";
 // label underneath. Media keeps its own proportions; set `framed` to fit it
 // inside a gray backdrop instead, e.g. for screenshots.
 //
-// Images and videos lighten on hover, and clicking one enlarges it. That starts
-// at `md`, since on phones they already fill the width of the screen.
+// Clicking an image or video enlarges it. That starts at `md`, since on phones
+// they already fill the width of the screen.
 export default function ImageBlock({ image, video, poster, alt = "", label, framed = false }) {
   const [enlarged, setEnlarged] = useState(false);
   const mediaClass = framed ? "aspect-image-block w-full bg-border object-contain" : "h-auto w-full";
@@ -25,7 +25,7 @@ export default function ImageBlock({ image, video, poster, alt = "", label, fram
         src={video}
         alt={alt}
         poster={poster}
-        videoClassName={`${mediaClass} transition-opacity md:group-hover/video:opacity-80`}
+        videoClassName={mediaClass}
       >
         <button {...buttonProps} className="focus-ring absolute inset-0 hidden md:block" />
       </VideoPlayer>
@@ -34,7 +34,7 @@ export default function ImageBlock({ image, video, poster, alt = "", label, fram
     media = (
       <>
         <img src={image} alt={alt} className={`${mediaClass} md:hidden`} />
-        <button {...buttonProps} className="focus-ring hidden w-full transition-opacity hover:opacity-80 md:block">
+        <button {...buttonProps} className="focus-ring hidden w-full md:block">
           <img src={image} alt={alt} className={mediaClass} />
         </button>
       </>
