@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import posthog from "posthog-js";
 import Home from "./pages/Home";
-import Works from "./pages/Works";
+import HomePage from "./pages/HomePage";
 import CaseStudy from "./pages/CaseStudy";
 import About from "./pages/About";
 import Playground from "./pages/Playground";
@@ -11,11 +11,10 @@ import Playground from "./pages/Playground";
 // adds nothing to the main bundle.
 const Preview = lazy(() => import("./pages/Preview"));
 
-// The three home tabs share one page shell, so moving between them keeps the
-// scroll position. Everything else (opening or leaving a case study) starts at
-// the top — unless it was opened from a home-grid preview, in which case the
-// case study page restores the reader's position itself.
-const TAB_PATHS = ["/", "/playground", "/about"];
+// Playground and About share one page shell, so moving between them keeps the
+// scroll position. Everything else (the home page, opening or leaving a case
+// study) starts at the top.
+const TAB_PATHS = ["/playground", "/about"];
 
 function PageViewTracker() {
   const location = useLocation();
@@ -44,12 +43,12 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <div className="min-h-screen pb-12">
+    <div className="min-h-screen">
       <ScrollToTop />
       <PageViewTracker />
       <Routes>
+        <Route path="/" element={<HomePage />} />
         <Route element={<Home />}>
-          <Route path="/" element={<Works />} />
           <Route path="/playground" element={<Playground />} />
           <Route path="/about" element={<About />} />
         </Route>

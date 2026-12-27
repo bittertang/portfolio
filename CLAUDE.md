@@ -18,7 +18,7 @@ Commands: `npm run dev`, `npm run build`, `npm run lint`. There is no test suite
 
 ## Old and new styles
 
-The site is moving to a new design system. Older pages (Home, Works, CaseStudy, About, Playground) still use the original styles: Apfel Grotezk, `--color-page`, `--color-body`, and Tailwind's default spacing and text sizes. Don't rename or overwrite those tokens while a page still uses them.
+The site is moving to a new design system. The home page (`src/pages/HomePage.jsx`) uses it already. Older pages (CaseStudy, About, Playground, and `Home.jsx`, the shell for the last two) still use the original styles: Apfel Grotezk, `--color-page`, `--color-body`, and Tailwind's default spacing and text sizes. Don't rename or overwrite those tokens while a page still uses them.
 
 Design source: [Figma, Design System page](https://www.figma.com/design/1LugGS43mbPW6sxpWXDMFw/Portfolio?node-id=682-2)
 
@@ -40,6 +40,7 @@ These read as `bg-bg`, `border-border`, `text-text-heading` and so on. `text-bod
 | `type-caption` | IM FELL DW Pica 20 |
 | `type-label` | IM FELL DW Pica 12 |
 | `type-body` | Inter 14 |
+| `type-body-small` | Inter 12 |
 | `type-body-strong` | Inter 14, medium |
 | `type-eyebrow` | IBM Plex Mono 16, uppercase |
 
@@ -49,9 +50,9 @@ These read as `bg-bg`, `border-border`, `text-text-heading` and so on. `text-bod
 
 **Layout:** `margin-desktop` (40px), `margin-mobile` (20px), `gutter` (20px), `section-gap` (80px), e.g. `px-margin-mobile md:px-margin-desktop`
 
-**Widths:** `max-w-reading` (720px), `max-w-callout` (480px), `max-w-content` (904px), `w-sidebar` (256px)
+**Widths:** `max-w-reading` (720px), `max-w-callout` (480px), `max-w-content` (904px), `w-sidebar` (256px), `w-avatar` (40px)
 
-**Image ratios:** `aspect-card-large`, `aspect-card-small`, `aspect-card-stacked`, `aspect-image-block`
+**Image ratios:** `aspect-card-pair`, `aspect-card-stacked`, `aspect-card-small`, `aspect-card-half`, `aspect-image-block`, `aspect-avatar`
 
 **Other:** `grid-cols-card` (ProjectCard's two images), `focus-ring` and `focus-ring-inset` (keyboard focus outline)
 
@@ -61,13 +62,15 @@ In `src/components/ui`. Content comes in as props, and components fill the width
 
 | Component | Props | Notes |
 |---|---|---|
-| `NavLink` | `to`, `end`, `children` | Darker on hover and on the current page |
-| `WorkRow` | `to`, `number`, `title` | Follow the last row with a `Divider` |
+| `NavLink` | `to` or `href`, `end`, `children` | `href` is for outside links. Darker on hover and on the current page |
+| `WorkRow` | `to`, `number`, `title`, `active`, `onActivate`, `revealDelay` | Follow the last row with a `Divider`. `onActivate` runs on hover and keyboard focus. `active` adds a dot. `revealDelay` blurs the text in on load |
 | `Divider` | none | |
-| `ProjectCard` | `to`, `title`, `meta`, `largeImage`, `smallImage` | Images are `{ src, alt }`; placeholder if left out. Stacks below `md` |
+| `ProjectCard` | `to`, `title`, `meta`, `largeImage`, `smallImage`, `revealDelay` | Images are `{ src, alt }`, or `{ video, poster, alt }` for a video; placeholder if left out. `smallImage` can be an array of two, stacked in the right column. They lighten on hover. Stacks below `md`. In a container with a set height, the images get shorter (cropped) to fit |
+| `BlurIn` | `delay`, `as`, `className`, `children` | Text that blurs in on page load. `delay` is in milliseconds; without it there is no effect. `as` sets the HTML tag |
 | `SectionBlock` | `id`, `eyebrow`, `heading`, `body`, `theme`, `headingLevel` | `theme` is `light` or `dark`. Put dark ones in a padded `bg-bg-inverse` section |
 | `Callout` | `children`, `attribution` | Stats and quotes; add `attribution` for quotes |
-| `ImageBlock` | `image`, `video`, `poster`, `alt`, `label`, `framed` | Placeholder without media. Videos autoplay muted, with a pause button |
+| `ImageBlock` | `image`, `video`, `poster`, `alt`, `label`, `framed` | Placeholder without media. Videos autoplay muted, with a pause button on hover |
+| `VideoPlayer` | `src`, `poster`, `alt`, `className`, `videoClassName` | Used by `ImageBlock` and `ProjectCard`; use those rather than this directly |
 | `MetaRow` | `label`, `value` | Pass an array for several lines. Follow the last row with a `Divider` |
 | `Lesson` | `title`, `children` | `title` is optional |
 | `CaseStudyNav` | `items`, `activeId` | `items` is `[{ id, label }]`. Get `activeId` from `src/hooks/useActiveSection.js` |

@@ -118,6 +118,8 @@
   --text-type-eyebrow--line-height: 1.4;
   --text-type-body: 14px;
   --text-type-body--line-height: 1.5;
+  --text-type-body-small: 12px;
+  --text-type-body-small--line-height: 1.5;
   --text-type-label: 12px;
   --text-type-label--line-height: 1.4;
 
@@ -137,15 +139,18 @@
   --spacing-gutter: 20px;
   --spacing-section-gap: 80px;
 
-  /* Component sizes: max-w-reading, max-w-callout, aspect-card-large... */
+  /* Component sizes: max-w-reading, max-w-callout, aspect-card-pair... */
   --container-reading: 720px;
   --container-callout: 480px;
   --container-sidebar: 256px;
   --container-content: 904px;
-  --aspect-card-large: 540 / 484;
-  --aspect-card-small: 344 / 484;
+  --container-avatar: 40px;
+  --aspect-card-pair: 904 / 484;
   --aspect-card-stacked: 350 / 314;
+  --aspect-card-small: 344 / 484;
+  --aspect-card-half: 344 / 232;
   --aspect-image-block: 720 / 400;
+  --aspect-avatar: 57 / 73;
 
   --animate-caret: caret-blink 1s step-end infinite;
   --animate-rise-up: rise-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -155,7 +160,20 @@
   --animate-letter-rise: letter-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-modal-in: modal-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-backdrop-in: backdrop-in 0.3s ease-out both;
+  --animate-blur-in: blur-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   --animate-sprout: sprout 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  /* Text coming into focus on page load, used by the BlurIn component. */
+  @keyframes blur-in {
+    from {
+      opacity: 0;
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
 
   @keyframes rise-up {
     from {
@@ -296,6 +314,12 @@
   font-family: var(--font-inter);
   font-size: var(--text-type-body);
   line-height: var(--text-type-body--line-height);
+  font-weight: 400;
+}
+@utility type-body-small {
+  font-family: var(--font-inter);
+  font-size: var(--text-type-body-small);
+  line-height: var(--text-type-body-small--line-height);
   font-weight: 400;
 }
 @utility type-body-strong {

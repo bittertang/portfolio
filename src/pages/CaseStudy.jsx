@@ -6,7 +6,7 @@ import PlaceholderImage from "../components/PlaceholderImage";
 import MacbookFrame from "../components/MacbookFrame";
 import CaseStudySidebar from "../components/CaseStudySidebar";
 import { ProjectTile } from "../components/ProjectGrid";
-import { finishPageHandoff, startPageHandoff } from "../lib/pageHandoff";
+import { finishPageHandoff } from "../lib/pageHandoff";
 
 // Animates a number counting up from 0 to `target` once `active` becomes true.
 function useCountUp(target, active, duration = 1500) {
@@ -3102,7 +3102,7 @@ function CaseStudyContent({
 }
 
 // The case study inside its frame: a top bar (back on the left, the
-// expand/shrink toggle on the right) over its own scrolling area. The preview
+// expand/shrink toggle on the right, previews only) over its own scrolling area. The preview
 // dialog and the full case study page both render exactly this, so a
 // preview grown to full screen is pixel-for-pixel the page — the swap
 // between the two is invisible.
@@ -3114,9 +3114,6 @@ function CaseStudyFrame({
   toggleLabel,
   scrollContainerRef,
   animate = true,
-  // The case study page's shrink-to-preview toggle; previews don't open on
-  // phone-sized screens, so it's hidden there.
-  hideToggleOnPhone = false,
 }) {
   return (
     <>
@@ -3128,14 +3125,16 @@ function CaseStudyFrame({
         >
           ← Back
         </button>
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-label={toggleLabel}
-          className={`text-gray-600 hover:text-black ${hideToggleOnPhone ? "hidden sm:block" : ""}`}
-        >
-          <FullScreenIcon expanded={expanded} />
-        </button>
+        {onToggle && (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-label={toggleLabel}
+            className="text-gray-600 hover:text-black"
+          >
+            <FullScreenIcon expanded={expanded} />
+          </button>
+        )}
       </div>
       <div ref={scrollContainerRef} className="scrollbar-hidden flex-1 overflow-y-auto overscroll-contain">
         <CaseStudyContent
@@ -3264,8 +3263,7 @@ export function CaseStudyPreviewModal({
 }
 
 // The full case study page: the same frame as a full-screen preview. Back
-// returns to the work grid; the shrink toggle reopens this case study as a
-// preview over the grid, at the same scroll position.
+// goes to the home page.
 export default function CaseStudy() {
   const { slug } = useParams();
   const location = useLocation();
@@ -3298,24 +3296,14 @@ export default function CaseStudy() {
     );
   }
 
-  const shrinkToPreview = () =>
-    startPageHandoff(() =>
-      navigate("/", {
-        state: { preview: { slug, scrollTop: scrollContainerRef.current?.scrollTop ?? 0 } },
-      }),
-    );
-
   return (
     <div className="fixed inset-0 flex flex-col bg-page">
       <CaseStudyFrame
         project={project}
         expanded
         onBack={() => navigate("/")}
-        onToggle={shrinkToPreview}
-        toggleLabel="Exit full screen"
         scrollContainerRef={scrollContainerRef}
         animate={!fromPreview}
-        hideToggleOnPhone
       />
     </div>
   );

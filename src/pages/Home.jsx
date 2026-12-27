@@ -38,11 +38,12 @@ function TabOutlet() {
   );
 }
 
-// The landing shell: a persistent sidebar (identity, nav, contact links) next
-// to the routed tab content (works, garden, about), which swaps in place.
+// The shell for Playground and About: a persistent sidebar (identity, nav) next
+// to the routed tab content, which swaps in place. "/" has its own page, see
+// HomePage.jsx.
 export default function Home() {
   return (
-    <div>
+    <div className="pb-12">
       <div className="mx-auto max-w-[1800px]">
         {/* `fixed` (not `sticky`) so it never moves, even by the few px a
             sticky sidebar drifts once the page's scrollable area runs out

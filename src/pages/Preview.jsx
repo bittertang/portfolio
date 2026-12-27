@@ -1,4 +1,5 @@
 import { useActiveSection } from "../hooks/useActiveSection";
+import BlurIn from "../components/ui/BlurIn";
 import Callout from "../components/ui/Callout";
 import CaseStudyNav from "../components/ui/CaseStudyNav";
 import Divider from "../components/ui/Divider";
@@ -21,6 +22,7 @@ import zoomVideo from "../assets/zoom-hybrid-instruction/zoom-hero.mp4";
 // Every design system component and variant on one page, at /preview.
 // Add new components here, and to SECTIONS so they show up in the nav.
 const SECTIONS = [
+  { id: "blur-in", label: "BlurIn" },
   { id: "nav-link", label: "NavLink" },
   { id: "work-row", label: "WorkRow" },
   { id: "divider", label: "Divider" },
@@ -89,21 +91,34 @@ export default function Preview() {
         </aside>
 
         <main className="flex w-full max-w-content min-w-0 flex-col gap-section-gap">
+          <Component id="blur-in">
+            <Variant name="Staggered, reload to replay">
+              <div className="flex flex-col gap-space-8 type-lead text-text-heading">
+                <BlurIn delay={0}>First line</BlurIn>
+                <BlurIn delay={200}>Second line</BlurIn>
+                <BlurIn delay={400}>Third line</BlurIn>
+              </div>
+            </Variant>
+          </Component>
+
           <Component id="nav-link">
-            <div className="flex gap-space-32">
+            <div className="flex flex-wrap gap-space-32">
               <Variant name="Default">
                 <NavLink to="/about">About</NavLink>
               </Variant>
               <Variant name="Current page">
                 <NavLink to="/preview">Preview</NavLink>
               </Variant>
+              <Variant name="Outside link">
+                <NavLink href="https://www.linkedin.com/in/ivjtang/">LinkedIn</NavLink>
+              </Variant>
             </div>
           </Component>
 
           <Component id="work-row">
-            <Variant name="List, closed with a Divider">
+            <Variant name="List, first row active, closed with a Divider">
               <div className="w-full md:max-w-sidebar">
-                <WorkRow to="/work/project-1" number="01" title="Admin Tooling" />
+                <WorkRow to="/work/project-1" number="01" title="Admin Tooling" active />
                 <WorkRow to="/work/project-5" number="02" title="ZoomMate in the Classroom" />
                 <WorkRow to="/work/project-4" number="03" title="Earthquake Education" />
                 <Divider />
@@ -130,6 +145,14 @@ export default function Preview() {
                 to="/work/project-1"
                 title="Admin tooling to manage mentorship matches"
                 meta="UC Santa Cruz"
+              />
+            </Variant>
+            <Variant name="Right column split in two">
+              <ProjectCard
+                to="/work/project-5"
+                title="Leveraging voice in hybrid synchronous instruction"
+                meta="Zoom"
+                smallImage={[null, null]}
               />
             </Variant>
           </Component>

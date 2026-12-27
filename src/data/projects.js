@@ -60,6 +60,12 @@ import projectionMapInfo from "../assets/geology-map/projection_mapinfo.mp4";
 import userflow from "../assets/geology-map/userflow.webp";
 import iteration2After from "../assets/geology-map/iteration2_after.mp4";
 import iteration2Before from "../assets/geology-map/iteration2_before.mp4";
+import mentorshipHome1 from "../assets/mentorship-case-study/hero-1.mp4";
+import mentorshipHome1Poster from "../assets/mentorship-case-study/hero-1-poster.webp";
+import mentorshipHome2 from "../assets/mentorship-case-study/hero-2.webp";
+import zoomHome1 from "../assets/zoom-case-study/hero-1.webp";
+import zoomHome2 from "../assets/zoom-case-study/hero-2.webp";
+import zoomHome3 from "../assets/zoom-case-study/hero-3.webp";
 import zoomHero from "../assets/zoom-hybrid-instruction/zoom-hero.mp4";
 
 function placeholderProject(n) {
@@ -405,6 +411,12 @@ const earthquakeDiyPrepKitGame = {
 const ucscMentorshipPlatform = {
   ...placeholderProject(1),
   title: "UC Santa Cruz Mentorship Program",
+  // Home page. The images are { src, alt }, or { video, poster, alt } for a
+  // video; null shows a gray placeholder.
+  homeTitle: "Admin Tooling",
+  homeCaption: "Admin tooling to manage mentorship matches",
+  homeLargeImage: { video: mentorshipHome1, poster: mentorshipHome1Poster },
+  homeSmallImage: { src: mentorshipHome2 },
   // Shown on the Works list: a short badge (company + icon), a serif title,
   // and a punchier one-line headline — all distinct from the fuller `title`/
   // `tagline` used on the case study page itself.
@@ -864,6 +876,12 @@ const earthquakeGeologyMapProjection = {
 const earthquakeExhibit = {
   ...placeholderProject(4),
   title: "The Tech Interactive Earthquake Exhibit",
+  // Home page. The images are { src, alt }, or { video, poster, alt } for a
+  // video; null shows a gray placeholder.
+  homeTitle: "Earthquake Education",
+  homeCaption: "Educating museum visitors about Bay Area earthquakes",
+  homeLargeImage: null,
+  homeSmallImage: null,
   company: "The Tech Interactive",
   companyIcon: "\u{1F3DB}\u{FE0F}",
   listTitle: "The Tech Interactive Earthquake Exhibit",
@@ -906,6 +924,12 @@ const earthquakeExhibit = {
 const zoomHybridInstruction = {
   ...placeholderProject(5),
   title: "ZoomMate in the Classroom",
+  // Home page. The images are { src, alt }, or { video, poster, alt } for a
+  // video; null shows a gray placeholder.
+  homeTitle: "ZoomMate in the Classroom",
+  homeCaption: "Leveraging voice in hybrid synchronous instruction",
+  homeLargeImage: { src: zoomHome1 },
+  homeSmallImage: [{ src: zoomHome2 }, { src: zoomHome3 }], // top, bottom
   company: "Zoom",
   companyIcon: "\u{1F4AC}",
   listTitle: "ZoomMate in the Classroom",
@@ -946,6 +970,9 @@ const zoomHybridInstruction = {
   hideFinalFlow: true,
   hideOutcome: true,
 };
+
+// The projects on the home page, in order.
+export const homeProjects = [ucscMentorshipPlatform, zoomHybridInstruction, earthquakeExhibit];
 
 export const projects = [
   ucscMentorshipPlatform,
